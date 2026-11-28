@@ -1,13 +1,40 @@
-# Proyecto de Programación Orientada a Objetos - Unidad 2
+# Sistema de Contenido Audiovisual — Unidad 4 (Programación Limpia y SOLID)
 
-## Propósito del Proyecto
-Ampliación de un sistema de contenidos audiovisuales utilizando herencia, polimorfismo y relaciones de clases en Java.
+Proyecto refactorizado en Java aplicando principios de **Código Limpio**, **SOLID**, arquitectura **MVC**, persistencia en archivos **CSV** y **pruebas unitarias**.
 
-## Clases Nuevas Añadidas
-- **Actor**, **Temporada**, e **Investigador** (asociadas a sus respectivas clases).
-- **VideoYouTube** y **Cortometraje** (subclases de ContenidoAudiovisual).
+## Cambios Realizados
+- **Manejo de Archivos (CSV):** Persistencia en `data/contenidos.csv` mediante `RepositorioContenido`, `RepositorioCsvContenido` y `CsvSerializable`, soportando `Pelicula`, `SerieDeTV`, `Documental`, `Cortometraje`, `VideoYoutube` y sus relaciones (`Actor`, `Temporada`, `Investigador`).
+- **Código Limpio:** Nombres descriptivos, métodos modulares, validaciones de entrada y eliminación de acoplamiento directo a consola en el modelo.
+- **Principios SOLID:** Separación de responsabilidades (SRP), extensibilidad por herencia/interfaces (OCP/ISP), sustitución de subclases (LSP) e inyección de dependencias mediante `RepositorioContenido` (DIP).
+- **Patrón MVC:** Organización en modelo (`src/uni1a` y `src/persistence`), vista (`src/view/VistaConsola.java`) y controlador (`src/controller/ControladorContenido.java`), iniciados desde `src/Main.java`.
+- **Pruebas Unitarias:** Pruebas en `test/PruebasUnitarias.java` cubriendo casos normales, casos límite y excepciones.
 
-## Cómo ejecutar
-1. Clona o descarga el repositorio.
-2. Abre la carpeta en tu IDE de preferencia (VS Code o Eclipse).
-3. Ejecuta la clase `PruebaAudioVisual.java` dentro del paquete `poo`.
+## Estructura del Proyecto
+```text
+poo_unidad1-master/
+├── data/
+│   └── contenidos.csv
+├── src/
+│   ├── controller/
+│   │   └── ControladorContenido.java
+│   ├── persistence/
+│   │   ├── CsvSerializable.java
+│   │   ├── RepositorioContenido.java
+│   │   └── RepositorioCsvContenido.java
+│   ├── uni1a/
+│   │   ├── Actor.java
+│   │   ├── ContenidoAudiovisual.java
+│   │   ├── Cortometraje.java
+│   │   ├── Documental.java
+│   │   ├── Investigador.java
+│   │   ├── Pelicula.java
+│   │   ├── SerieDeTV.java
+│   │   ├── Temporada.java
+│   │   └── VideoYoutube.java
+│   ├── view/
+│   │   └── VistaConsola.java
+│   └── Main.java
+├── test/
+│   └── PruebasUnitarias.java
+├── diagrama_clases.puml
+└── README.md
